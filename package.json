@@ -1,0 +1,21 @@
+{
+  "name": "lan-turbo-elysia-nuxt-template",
+  "author": "krlan2789",
+  "description": "TEN Project - Turborepo, Elysia, Nuxt Project Template",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "db:generate": "turbo run db:generate"
+  },
+  "packageManager": "bun@1.2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "turbo": "^2.9.6"
+  }
+}
