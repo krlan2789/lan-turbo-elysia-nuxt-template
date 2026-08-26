@@ -10,6 +10,12 @@ export default defineNuxtConfig({
   devServer: {
     port: 3001,
   },
+	runtimeConfig: {
+		public: {
+			// NUXT_PUBLIC_API_BASE from .env will override this
+			apiBase: "http://localhost:3002",
+		},
+	},
   app: {
     head: {
       title: "TEN Project - Turborepo, Elysia, Nuxt",
