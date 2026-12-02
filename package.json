@@ -9,7 +9,7 @@
     "test": "turbo run test",
     "db:generate": "turbo run db:generate"
   },
-  "packageManager": "bun@1.2.0",
+  "packageManager": "bun@1.4.4",
   "workspaces": [
     "apps/*",
     "packages/*"

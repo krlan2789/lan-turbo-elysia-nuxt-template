@@ -1,5 +1,9 @@
+import { resolve } from "path";
 import tailwindcss from "@tailwindcss/vite";
 import Noir from "./primevue.theme";
+
+// Explicitly load the shared .env from the monorepo root
+process.loadEnvFile(resolve(__dirname, "../..", ".env"));
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -8,17 +12,18 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
   devServer: {
-    port: 3001,
+    port: process.env.WEB_PORT ? Number(process.env.WEB_PORT) : 3001,
   },
 	runtimeConfig: {
 		public: {
-			// NUXT_PUBLIC_API_BASE from .env will override this
-			apiBase: "http://localhost:3002",
+      // NUXT_PUBLIC_API_BASE from .env will override this
+      apiBase: process.env.NUXT_PUBLIC_API_BASE ?? "http://localhost:3000/api",
 		},
 	},
   app: {
     head: {
       title: "TEN Project - Turborepo, Elysia, Nuxt",
+			link: [{ rel: "icon", type: "image/x-icon", href: "https://cdn.erlankurnia.laness.id/img/logo/light/favicon.ico" }],
     },
   },
   css: ["~/assets/css/main.css"],

@@ -6,8 +6,9 @@
     "globalEnv": [
         "DATABASE_URL",
         "JWT_SECRET",
-        "PORT",
         "NODE_ENV",
+        "API_PORT",
+        "WEB_PORT",
         "NUXT_PUBLIC_API_BASE"
     ],
     "tasks": {

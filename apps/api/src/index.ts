@@ -35,8 +35,11 @@ const app = new Elysia()
       secret: env.JWT_SECRET,
     })
   )
-  .use(authRoutes)
-  .use(appRoutes)
+  .group(env.API_PREFIX, (app) =>
+    app
+      .use(authRoutes)
+      .use(appRoutes)
+  )
   .get("/", () => ({
     success: true,
     message: "NUEL API is running",
